@@ -91,3 +91,15 @@ app.get('/:shortened', async (req, res) => {
     }
 
 })
+
+const qrcode = require('qrcode');
+
+app.post('/qrcode', async (req, res) => {
+    
+    const url = validateUrl(req.body.url);
+    const buffer = await qrcode.toBuffer(url);
+
+    res.setHeader('Content-Type', 'image/png');
+    res.send(buffer);
+
+})

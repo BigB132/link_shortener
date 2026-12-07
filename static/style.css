@@ -38,4 +38,15 @@ h1 {
 
 .row-button.selected {
     background-color: #80760d !important;
-} 
+}
+
+.qroutputdiv {
+    margin-top: 8px;
+    justify-content: center;
+    display: grid;
+}
+
+.qrcode {
+    border-radius: 16px;
+    width: max-content;
+}
