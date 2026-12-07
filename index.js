@@ -1,0 +1,70 @@
+const express = require('express');
+const morgan = require('morgan');
+
+const mongoose = require('mongoose');
+require('dotenv').config();
+
+const path = require('path');
+const Entry = require('./dbmodel');
+
+const app = express();
+
+app.use(morgan('dev'));
+app.use(express.json({ limit: '10kb' }));
+
+mongoose.connect(process.env.DB_URI).then(() => {
+    console.log('MongoDB connected successfully')
+})
+
+app.use(express.static(path.join(__dirname, 'static')))
+
+app.listen(process.env.PORT, () => {
+    console.log('Server running on port ' + process.env.PORT);
+})
+
+const { randomInt } = require('crypto')
+const chars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+function generateCode( length = 6 ) {
+    return Array.from({ length }, () => chars[randomInt(chars.length)]).join('');
+}
+
+app.post('/shorten', async (req, res) => {
+
+    const { url } = req.body;
+    let shortened;
+
+    async function generateShortened() {
+        shortened = generateCode();
+        const entry = await Entry.findOne({ shortened });
+        if(entry) generateShortened();
+    }
+
+    await generateShortened();
+
+    const newEntry = new Entry({
+        url,
+        shortened,
+    })
+
+    const response = await newEntry.save()
+
+    console.log(response);
+
+    return res.status(200).json({ shortened })
+
+})
+
+app.get('/:shortened', async (req, res) => {
+    const shortened = req.params.shortened;
+    if (shortened.length != 6) return;
+
+    const entry = await Entry.findOne({ shortened });
+
+    if(entry) {
+        res.redirect(entry.url);
+    } else {
+        res.send("Not found")
+    }
+
+})

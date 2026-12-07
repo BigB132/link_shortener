@@ -1,0 +1,13 @@
+body {
+    background-color: palegoldenrod;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    text-align: center;
+}
+
+.content {
+    display: grid;
+    justify-content: center;
+}
