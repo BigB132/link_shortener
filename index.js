@@ -29,9 +29,32 @@ function generateCode( length = 6 ) {
     return Array.from({ length }, () => chars[randomInt(chars.length)]).join('');
 }
 
+const validator = require('validator');
+
+function validateUrl(input) {
+    let url = input;
+    console.log(url);
+    if (!url.startsWith('https://') && !url.startsWith('http://')) {
+        url = "https://" + url;
+    }
+    console.log(url)
+
+    if(!validator.isURL(url)) {
+        console.log("Not a valid url")
+        return false;
+    }
+
+
+    return url;
+}
+
+
 app.post('/shorten', async (req, res) => {
 
     const { url } = req.body;
+    const entryurl = validateUrl(url);
+    if(!entryurl) return res.status(400).json({ error: 'Please provide an valid url.'});
+
     let shortened;
 
     async function generateShortened() {
@@ -43,7 +66,7 @@ app.post('/shorten', async (req, res) => {
     await generateShortened();
 
     const newEntry = new Entry({
-        url,
+        url: entryurl,
         shortened,
     })
 

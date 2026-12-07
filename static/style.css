@@ -11,3 +11,31 @@ h1 {
     display: grid;
     justify-content: center;
 }
+
+.shortener {
+    background-color: #b3aa49;
+    border: 2px solid #5c5726;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    padding: 8px;
+}
+
+.button-row {
+    display: flex;
+    gap: 4px;
+}
+
+.row-button {
+    background-color: #8f883b;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    flex: 1;
+    min-height: 32px;
+    border: 2px solid #5c5726;
+    border-bottom: none;
+    color: white;   
+}
+
+.row-button.selected {
+    background-color: #80760d !important;
+} 
