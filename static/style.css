@@ -50,3 +50,8 @@ h1 {
     border-radius: 16px;
     width: max-content;
 }
+
+.error {
+    color: red;
+    text-wrap-mode: wrap;
+}

@@ -1,13 +1,17 @@
 let shortening = false;
-const urloutput = document.getElementById('urloutput');
-const outputdiv = document.getElementById('outputdiv');
-
 const maindiv = document.getElementById('maindiv');
-const urldiv = document.getElementById('urlshortener');
-const qrdiv = document.getElementById('qrcodegenerator');
 
+const urloutput = document.getElementById('urloutput');
+const urldiv = document.getElementById('urlshortener');
 const urlbtn = document.getElementById('urlbtn');
+const urlerror = document.getElementById('urlerror');
+
+const outputdiv = document.getElementById('outputdiv');
+const qrdiv = document.getElementById('qrcodegenerator');
 const qrbtn = document.getElementById('qrbtn');
+const qrerror = document.getElementById('qrerror')
+
+
 
 async function shorten() {
 
@@ -16,6 +20,7 @@ async function shorten() {
     console.log("Shortening... ")
     shortening = true;
     const url = document.getElementById('url').value;
+    urlerror.textContent = "";
     
     try {
 
@@ -28,6 +33,7 @@ async function shorten() {
         })
 
         if (response.ok) {
+            console.log("response ok")
             const data = await response.json();
             console.log(data.shortened);
 
@@ -35,11 +41,18 @@ async function shorten() {
             
             urloutput.value = window.location + data.shortened;
 
+        } else if (response.status == 400) {
+            console.log("response not ok")
+            const data = await response.json();
+            const error = data.error;
+            urlerror.textContent = error;
         } else {
-            console.log("Something went wrong while shortening your url.");
+            console.log("error")
+            urlerror.textContent = "Internal server error. Please try again."
         }
 
     } catch (err) {
+        urlerror.textContent = "Something went wrong while shortening your url. Please check your internet connection or try again later."
         console.log('Something went wrong:', err);
     }
 
@@ -62,6 +75,7 @@ async function generateQRCode() {
     console.log("Generating QR Code")
     shortening = true;
     const url = document.getElementById('qrurl').value;
+    qrerror.textContent = ""
     
     try {
 
@@ -80,11 +94,17 @@ async function generateQRCode() {
             document.getElementById('qrcode').src = imageObjectURL;
 
             console.log('Displaying qrcode');
+        } else if (response.status == 400) {
+            const data = await response.json();
+            const error = data.error;
+            qrerror.textContent = error;
         } else {
+            qrerror.textContent = "Internal server error."
             console.log("Something went wrong while generating your qrcode.");
         }
 
     } catch (err) {
+        qrerror.textContent = "Something went wrong while generating your QR-Code. Please check your internet connection or try again later."
         console.log('Something went wrong:', err);
     }
 
@@ -108,7 +128,7 @@ function switchToURL() {
     qrdiv.style.display = 'none';
 }
 
-// outputdiv.style.display = 'none'
+
 qrdiv.style.display = 'none';
 document.getElementById('shorten').addEventListener('click', shorten);
 document.getElementById('copy').addEventListener('click', copy);

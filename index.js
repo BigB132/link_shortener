@@ -44,35 +44,28 @@ function validateUrl(input) {
         return false;
     }
 
-
     return url;
 }
 
 
 app.post('/shorten', async (req, res) => {
 
-    const { url } = req.body;
-    const entryurl = validateUrl(url);
-    if(!entryurl) return res.status(400).json({ error: 'Please provide an valid url.'});
-
-    let shortened;
-
     async function generateShortened() {
-        shortened = generateCode();
+        const shortened = generateCode();
         const entry = await Entry.findOne({ shortened });
-        if(entry) generateShortened();
+        if(entry) return generateShortened();
+        return shortened;
     }
 
-    await generateShortened();
+    const url = validateUrl(req.body.url);
+    if(!url) return res.status(400).json({ error: 'Please provide an valid url.'});
 
-    const newEntry = new Entry({
-        url: entryurl,
-        shortened,
-    })
+    const shortened = await generateShortened();
 
-    const response = await newEntry.save()
+    const newEntry = new Entry({ url, shortened })
+    await newEntry.save()
 
-    console.log(response);
+    console.log("New entry;", newEntry);
 
     return res.status(200).json({ shortened })
 
@@ -87,7 +80,7 @@ app.get('/:shortened', async (req, res) => {
     if(entry) {
         res.redirect(entry.url);
     } else {
-        res.send("Not found")
+        res.redirect(req.hostname);
     }
 
 })
@@ -97,6 +90,7 @@ const qrcode = require('qrcode');
 app.post('/qrcode', async (req, res) => {
     
     const url = validateUrl(req.body.url);
+    if(!url) return res.status(400).json({ error: 'Please provide an valid url.' })
     const buffer = await qrcode.toBuffer(url);
 
     res.setHeader('Content-Type', 'image/png');
