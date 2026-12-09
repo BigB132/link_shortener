@@ -5,6 +5,9 @@ const urloutput = document.getElementById('urloutput');
 const urldiv = document.getElementById('urlshortener');
 const urlbtn = document.getElementById('urlbtn');
 const urlerror = document.getElementById('urlerror');
+const urlpassworddiv = document.getElementById('urlpassworddiv')
+const urlpasswordcheckbox = document.getElementById('urlpasswordcheckbox');
+const urlpassword = document.getElementById('urlpassword');
 
 const outputdiv = document.getElementById('outputdiv');
 const qrdiv = document.getElementById('qrcodegenerator');
@@ -21,6 +24,9 @@ async function shorten() {
     shortening = true;
     const url = document.getElementById('url').value;
     urlerror.textContent = "";
+
+    let password;
+    if (urlpasswordcheckbox.checked) password = urlpassword.value;
     
     try {
 
@@ -29,7 +35,10 @@ async function shorten() {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ url }),
+            body: JSON.stringify({ 
+                url,
+                password
+             }),
         })
 
         if (response.ok) {
@@ -128,6 +137,15 @@ function switchToURL() {
     qrdiv.style.display = 'none';
 }
 
+function switchURLPassword() {
+    console.log('switch')
+    if (urlpassworddiv.style.display == 'none') {
+        urlpassworddiv.style.display = 'block';
+    } else {
+        urlpassworddiv.style.display = 'none';
+    }
+}
+
 
 qrdiv.style.display = 'none';
 document.getElementById('shorten').addEventListener('click', shorten);
@@ -137,3 +155,5 @@ document.getElementById('genqr').addEventListener('click', generateQRCode);
 
 urlbtn.addEventListener('click', switchToURL);
 qrbtn.addEventListener('click', switchToQR);
+
+urlpassworddiv.style.display = 'none';

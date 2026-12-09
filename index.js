@@ -50,6 +50,8 @@ function validateUrl(input) {
 
 app.post('/shorten', async (req, res) => {
 
+    console.log(req.body)
+
     async function generateShortened() {
         const shortened = generateCode();
         const entry = await Entry.findOne({ shortened });
@@ -61,8 +63,15 @@ app.post('/shorten', async (req, res) => {
     if(!url) return res.status(400).json({ error: 'Please provide an valid url.'});
 
     const shortened = await generateShortened();
+    
+    const body = { url, shortened }
+    
+    if(req.body.password) {
+        console.log('Adding password:', req.body.password)
+        body.password = req.body.password;
+    }
 
-    const newEntry = new Entry({ url, shortened })
+    const newEntry = new Entry(body)
     await newEntry.save()
 
     console.log("New entry;", newEntry);
@@ -78,9 +87,43 @@ app.get('/:shortened', async (req, res) => {
     const entry = await Entry.findOne({ shortened });
 
     if(entry) {
-        res.redirect(entry.url);
+        if (!entry.password) {
+            res.redirect(entry.url);
+        } else {
+            res.sendFile(path.join(__dirname, 'passwordpage.html'))
+        }
     } else {
-        res.redirect(req.hostname);
+        res.send("Not found");
+    }
+
+})
+
+app.post('/unshorten', async (req, res) => {
+
+    const shortened = req.body.shortened;
+    const password = req.body.password;
+
+    if(!shortened) return res.status(400).json({ error: 'Missing code' });
+
+    try {
+        const entry = await Entry.findOne({ shortened });
+        
+        if(!entry) return res.status(400).json({ error: 'Code not found' });
+
+        if(entry.password) {
+            if(!password) return res.status(400).json({ error: 'Please provide a password.' });
+
+            if (entry.password === password) {
+                return res.status(200).json({ url: entry.url });
+            } else {
+                return res.status(400).json({ error: 'Incorrect password'});
+            }
+        } else {
+            return res.status(200).json({ url: entry.url });
+        }
+    } catch (err) {
+        console.log("Error while unshortening:", err);
+        return res.status(400).json({ error: 'Internal server error' });
     }
 
 })

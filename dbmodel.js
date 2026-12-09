@@ -10,6 +10,10 @@ const schema = new mongoose.Schema({
     shortened: {
         type: String,
         required: true,
+    },
+
+    password: {
+        type: String
     }
 
 })
