@@ -89,11 +89,15 @@ app.get('/:shortened', async (req, res) => {
     if(entry) {
         if (!entry.password) {
             res.redirect(entry.url);
+
+            entry.views += 1;
+            entry.save();
+            return 
         } else {
-            res.sendFile(path.join(__dirname, 'passwordpage.html'))
+            return res.sendFile(path.join(__dirname, 'passwordpage.html'))
         }
     } else {
-        res.send("Not found");
+        return res.send("Not found");
     }
 
 })
@@ -114,7 +118,11 @@ app.post('/unshorten', async (req, res) => {
             if(!password) return res.status(400).json({ error: 'Please provide a password.' });
 
             if (entry.password === password) {
-                return res.status(200).json({ url: entry.url });
+                res.status(200).json({ url: entry.url });
+
+                entry.views += 1;
+                entry.save();
+                return;
             } else {
                 return res.status(400).json({ error: 'Incorrect password'});
             }

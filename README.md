@@ -4,8 +4,8 @@
 It can also generates QR-Codes with shortened links.
 
 TODO:
-- [ x ] Password on urls
-- [ ] View counter
+- [x] Password on urls
+- [x] View counter
 - [ ] Better design
 - [ ] Loading animations
 - [ ] Better ux 
