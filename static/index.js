@@ -3,6 +3,13 @@ const maindiv = document.getElementById('maindiv');
 
 const urlinput = document.getElementById('url');
 
+const urlpassword = document.getElementById('urlpassword')
+const expireAfterAmount = document.getElementById('expireafter')
+
+const advancedSettingsCheckbox = document.getElementById('advancedsettingsbox')
+const advancedSettings = document.getElementById('advancedsettings')
+const expireAfterEnabled = document.getElementById('expireaftercheckbox');
+
 const outputdiv = document.getElementById('outputdiv')
 const resURL = document.getElementById('res_url');
 const resLongURL = document.getElementById('res_longurl');
@@ -19,7 +26,13 @@ async function shorten() {
     urlerror.textContent = "";
 
     let password;
-    //TODO: Implement password
+    let expireAfter;
+    if(advancedSettingsCheckbox.checked) {
+        password = urlpassword.value;
+        if(expireAfterEnabled.checked) expireAfter = expireAfterAmount.value;
+    }
+
+
     
     try {
         const response = await fetch('/shorten', {
@@ -29,7 +42,8 @@ async function shorten() {
             },
             body: JSON.stringify({ 
                 url,
-                password
+                password,
+                expireAfter,
              }),
         })
 
@@ -72,9 +86,20 @@ function copy() {
 
 }
 
-outputdiv.style.display = 'none';   
+function switchAdvancedSettings() {
+    if(advancedSettings.style.display === 'none') {
+        advancedSettings.style.display = 'block';
+    } else {
+        advancedSettings.style.display = 'none';
+    }
+}
+
+advancedSettings.style.display = 'none';
+outputdiv.style.display = 'none';
 
 document.getElementById('shorten').addEventListener('click', shorten);
 document.getElementById('res_copy').addEventListener('click', copy);
+
+advancedSettingsCheckbox.addEventListener('change', switchAdvancedSettings)
 
 urlinput.addEventListener('keydown', (event) => { if (event.key === "Enter") shorten() })

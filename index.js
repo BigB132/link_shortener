@@ -63,18 +63,21 @@ app.post('/shorten', async (req, res) => {
     if(!url) return res.status(400).json({ error: 'Please provide an valid url.'});
 
     const shortened = await generateShortened();
+
+    let expireAfter = 0;
+    if (req.body.expireAfter) expireAfter = req.body.expireAfter; 
     
-    const body = { url, shortened }
+    const entry = { url, shortened, expireAfter }
     
     if(req.body.password) {
         console.log('Adding password:', req.body.password)
-        body.password = req.body.password;
+        entry.password = req.body.password;
     }
 
-    const newEntry = new Entry(body)
+    const newEntry = new Entry(entry)
     await newEntry.save()
 
-    console.log("New entry;", newEntry);
+    console.log("New entry:", newEntry);
 
     return res.status(200).json({ shortened, longurl: url })
 
@@ -87,10 +90,12 @@ app.get('/:shortened', async (req, res) => {
     const entry = await Entry.findOne({ shortened });
 
     if(entry) {
+        console.log(entry);
         if (!entry.password) {
             res.redirect(entry.url);
 
             entry.views += 1;
+            if(await entryExpired(entry)) return;
             entry.save();
             return 
         } else {
@@ -99,7 +104,6 @@ app.get('/:shortened', async (req, res) => {
     } else {
         return res.send("Not found");
     }
-
 })
 
 app.post('/unshorten', async (req, res) => {
@@ -121,6 +125,7 @@ app.post('/unshorten', async (req, res) => {
                 res.status(200).json({ url: entry.url });
 
                 entry.views += 1;
+                if(await entryExpired(entry)) return;
                 entry.save();
                 return;
             } else {
@@ -135,6 +140,26 @@ app.post('/unshorten', async (req, res) => {
     }
 
 })
+
+app.post('/views', async (req, res) => {
+    const url = req.body.url;
+    const shortened = url.split('/')[3];
+    const entry = await Entry.findOne({ shortened });
+    if(entry) {
+        res.status(200).json({ views: entry.views })
+    } else {
+        res.status(400).json({ error: 'This is not an shortened URL'})
+    }
+})
+
+async function entryExpired(entry) {
+    if(entry.expireAfter === 0) return;
+    if(entry.views >= entry.expireAfter) {
+        await entry.deleteOne();
+        return true;
+    }
+    return;
+}
 
 const qrcode = require('qrcode');
 

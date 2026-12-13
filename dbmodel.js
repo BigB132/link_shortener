@@ -19,6 +19,11 @@ const schema = new mongoose.Schema({
     views: {
         type: Number,
         default: 0,
+    },
+
+    expireAfter: {
+        type: Number,
+        default: 0,
     }
 
 })

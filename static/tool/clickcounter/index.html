@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <title>Link Shortener</title>
+        <link rel="stylesheet" href="/style.css">
+
+    </head>
+
+    <body>
+
+        <header>
+
+            <!-- //TODO: REPLACE WITH ACTUAL LOGO -->
+            <a href="/"><span class="title">Link Shortener</span></a>
+
+            <a href="/"><button>Shorten URL</button></a>
+            <a href="/tool/unshorten"><button>Unshorten URL</button></a>
+            <a href="/tool/clickcounter"><button>URL Click Counter</button></a>
+            <a href="/tool/qrcodegenerator"><button>QR-Code Generator</button></a>
+
+        </header>
+
+
+        <div class="content">
+            <div id="shortener" class="shortener">
+
+                <h2>Enter the URL to count views</h2>
+
+                <div class="inputs">
+                    <input id="url" class="input" type="text" placeholder="e.g. https://google.com">
+                    <button id="count" class="actionbtn">Count</button>
+                </div>
+
+                <br>
+
+                <div id="outputdiv">
+                    <h2>Clicks</h2>
+                    <p id="clicks" class="clicks">0</p>
+                    <p>People have clicked this link</p>
+                </div>
+
+                <div>
+                    <p id="urlerror" class="error"></p>
+                </div>
+                    
+            </div>
+        </div>
+
+        <script src="index.js"></script>
+
+    </body>
+
+</html>

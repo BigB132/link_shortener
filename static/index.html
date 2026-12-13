@@ -12,12 +12,12 @@
         <header>
 
             <!-- //TODO: REPLACE WITH ACTUAL LOGO -->
-            <span class="title"><a href="/">Link Shortener</a></span>
+            <a href="/"><span class="title">Link Shortener</span></a>
 
-            <button><a href="/">Shorten URL</a></button>
-            <button><a href="/tool/unshorten">Unshorten URL</a></button>
-            <button><a href="/tool/clickcounter">URL Click Counter</a></button>
-            <button><a href="/tool/qrcodegenerator">QR-Code Generator</a></button>
+            <a href="/"><button>Shorten URL</button></a>
+            <a href="/tool/unshorten"><button>Unshorten URL</button></a>
+            <a href="/tool/clickcounter"><button>URL Click Counter</button></a>
+            <a href="/tool/qrcodegenerator"><button>QR-Code Generator</button></a>
 
         </header>
 
@@ -34,6 +34,34 @@
 
                 <br>
 
+                <div class="inputs leftalign">
+                    <label>
+                        <input id="advancedsettingsbox" type="checkbox">
+                        Advanced Settings
+                    </label>
+                </div>
+
+                <div id="advancedsettings" class="">
+
+                    <h3>Password</h3>
+                    <div class="inputs">
+                        <input id="urlpassword" class="input" type="text" placeholder="Password">
+                    </div>
+
+                    <h3>Expiry</h3>
+
+                    <div class="expiry">
+                        <label>
+                            <input id="expireaftercheckbox" type="checkbox">
+                            After Uses
+                        </label>
+                        <input id="expireafter" class="input numberinput" type="number" placeholder="0" value="10">
+                    </div>
+
+                </div>
+
+                <br>
+
                 <div id="outputdiv">
                     <h2>Shortened URL</h2>
                     <div class="inputs">
@@ -41,7 +69,7 @@
                         <button id="res_copy" class="actionbtn">Copy</button>
                     </div>
                     <p>Long URL: <a id="res_longurl"></a></p>
-                    <button class="actionbtn"><a id="res_clickcounter">Click Counter</a></button>
+                    <a id="res_clickcounter"><button class="actionbtn">Click Counter</button></a>
                 </div>
 
                 <div>

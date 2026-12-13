@@ -2,6 +2,7 @@ body {
     background-color: palegoldenrod;
     font-family: Arial, Helvetica, sans-serif;
     margin: 0px;
+    color: white;
 }
 
 header {
@@ -65,6 +66,10 @@ h1, h2 {
     gap: 8px;
 }
 
+.leftalign {
+    justify-content: left;
+}
+
 .input {
     color: white;
     background-color: #5c5726;
@@ -78,6 +83,10 @@ h1, h2 {
     color: #8d8d8d;
 }
 
+.numberinput {
+    width: 32px;
+}
+
 .actionbtn {
     background-color: #80760d;
     color: white;
@@ -87,8 +96,14 @@ h1, h2 {
     min-height: 32px;
 }
 
+h3 {
+    color: white;
+    margin-bottom: 8px;
+}
+
 p {
     color: white;
+    margin: 8px;
 }
 
 
@@ -102,4 +117,15 @@ p a  { color: #f8e61b; }
 .error {
     color: red;
     text-wrap-mode: wrap;
+}
+
+.clicks {
+    background-color: #5c5726;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 64px;
+    width: min-content;
+    padding: 16px;
+    border: 2px solid #5c5726;
+    border-radius: 8px;
 }
