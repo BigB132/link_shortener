@@ -102,7 +102,7 @@ app.get('/:shortened', async (req, res) => {
             return res.sendFile(path.join(__dirname, 'passwordpage.html'))
         }
     } else {
-        return res.send("Not found");
+        return res.sendFile(path.join(__dirname, "notfound.html"));
     }
 })
 
@@ -143,12 +143,14 @@ app.post('/unshorten', async (req, res) => {
 
 app.post('/views', async (req, res) => {
     const url = req.body.url;
+    if(!url) return res.status(400).json({ error: 'Please enter an URL!' })
     const shortened = url.split('/')[3];
+    if(!shortened || shortened.length !== 6) return res.status(400).json({ error: 'Please enter an valid URL'})
     const entry = await Entry.findOne({ shortened });
     if(entry) {
         res.status(200).json({ views: entry.views })
     } else {
-        res.status(400).json({ error: 'This is not an shortened URL'})
+        res.status(400).json({ error: 'This url is invalid/expired'})
     }
 })
 

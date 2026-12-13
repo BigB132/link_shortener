@@ -7,10 +7,10 @@ TODO:
 - [x] Password on urls
 - [x] View counter
 - [x] Expire after x uses
-- [ WIP ] Better design
-- [ WIP ] Better ux 
+- [x] Better design
+- [x] Better ux 
+- [x] Better not found page
 - [ ] QR-Code download button
-- [ ] Better not found page
 - [ ] Loading animations?
 - [ ] Custom codes?
 - [ ] recent links (localstorage)?
