@@ -76,7 +76,7 @@ app.post('/shorten', async (req, res) => {
 
     console.log("New entry;", newEntry);
 
-    return res.status(200).json({ shortened })
+    return res.status(200).json({ shortened, longurl: url })
 
 })
 

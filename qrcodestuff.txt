@@ -1,0 +1,43 @@
+async function generateQRCode() {
+
+    if(shortening) return;
+
+    console.log("Generating QR Code")
+    shortening = true;
+    const url = document.getElementById('qrurl').value;
+    qrerror.textContent = ""
+    
+    try {
+
+        const response = await fetch('/qrcode', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ url }),
+        })
+
+        if (response.ok) {
+            const blob = await response.blob();
+            const imageObjectURL = URL.createObjectURL(blob);
+            console.log(imageObjectURL)
+            document.getElementById('qrcode').src = imageObjectURL;
+
+            console.log('Displaying qrcode');
+        } else if (response.status == 400) {
+            const data = await response.json();
+            const error = data.error;
+            qrerror.textContent = error;
+        } else {
+            qrerror.textContent = "Internal server error."
+            console.log("Something went wrong while generating your qrcode.");
+        }
+
+    } catch (err) {
+        qrerror.textContent = "Something went wrong while generating your QR-Code. Please check your internet connection or try again later."
+        console.log('Something went wrong:', err);
+    }
+
+    shortening = false;
+
+}

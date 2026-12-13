@@ -1,10 +1,44 @@
 body {
     background-color: palegoldenrod;
     font-family: Arial, Helvetica, sans-serif;
+    margin: 0px;
 }
 
-h1 {
+header {
+    background-color: #5c5726;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 5vh;
+    margin-bottom: 16px;
+    gap: 16px;
+}
+
+.title {
+    color: white;
+    font-size: 24px;
+}
+
+header button {
+    color: white;
+    background-color: #5c5726;
+    border: none;
+    border-radius: 8px;
+    height: 2.5vh;
+}
+
+header button a, header span a {
+    color: white;
+    text-decoration: none;
+}
+
+header button:hover {
+    background-color: #80760d;
+}
+
+h1, h2 {
     text-align: center;
+    color: white;
 }
 
 .content {
@@ -13,43 +47,57 @@ h1 {
 }
 
 .shortener {
-    background-color: #b3aa49;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    background-color: #8f8838;
     border: 2px solid #5c5726;
-    border-bottom-left-radius: 16px;
-    border-bottom-right-radius: 16px;
+    border-radius: 16px;
     padding: 8px;
+    margin: 16px;
+    max-width: 512px;
+    min-width: 412px;
 }
 
-.button-row {
+.inputs {
     display: flex;
-    gap: 4px;
+    justify-content: center;
+    gap: 8px;
 }
 
-.row-button {
-    background-color: #8f883b;
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
+.input {
+    color: white;
+    background-color: #5c5726;
+    padding: 12px;
+    flex: 5;
+    border: 2px solid #5c5726;
+    border-radius: 8px;
+}
+
+.input::placeholder {
+    color: #8d8d8d;
+}
+
+.actionbtn {
+    background-color: #80760d;
+    color: white;
+    border: 2px solid #5c5726;
+    border-radius: 8px;
     flex: 1;
     min-height: 32px;
-    border: 2px solid #5c5726;
-    border-bottom: none;
-    color: white;   
 }
 
-.row-button.selected {
-    background-color: #80760d !important;
+p {
+    color: white;
 }
 
-.qroutputdiv {
-    margin-top: 8px;
-    justify-content: center;
-    display: grid;
+
+a {
+    color: white;
+    text-decoration: none;
 }
 
-.qrcode {
-    border-radius: 16px;
-    width: max-content;
-}
+p a  { color: #f8e61b; }
 
 .error {
     color: red;

@@ -6,9 +6,9 @@ It can also generates QR-Codes with shortened links.
 TODO:
 - [x] Password on urls
 - [x] View counter
-- [ ] Better design
+- [ WIP ] Better design
+- [ WIP ] Better ux 
 - [ ] Loading animations
-- [ ] Better ux 
 - [ ] Custom codes
 - [ ] Expire after time/Expire after x uses
 - [ ] recent links (localstorage)
