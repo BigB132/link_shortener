@@ -116,7 +116,7 @@ app.post('/unshorten', async (req, res) => {
     try {
         const entry = await Entry.findOne({ shortened });
         
-        if(!entry) return res.status(400).json({ error: 'Code not found' });
+        if(!entry) return res.status(400).json({ error: 'Code invalid/expired' });
 
         if(entry.password) {
             if(!password) return res.status(400).json({ error: 'Please provide a password.' });

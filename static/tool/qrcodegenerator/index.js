@@ -81,6 +81,9 @@ async function copy() {
     await navigator.clipboard.write([
         new ClipboardItem({ "image/png": imageBlob })
     ]);
+    document.getElementById('copybtn').textContent = 'Copied!'
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    document.getElementById('copybtn').textContent = 'Copy QR-Code'
 }
 
 function download() {
