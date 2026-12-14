@@ -56,7 +56,7 @@ async function shorten() {
             resURL.value = window.location + data.shortened;
             resLongURL.href = data.longurl;
             resLongURL.textContent = data.longurl;
-            resClickCounter.href = window.location + "tool/clickcounter/" + data.shortened;
+            resClickCounter.href = window.location + "tool/clickcounter?url=" + window.location + data.shortened;
 
 
         } else if (response.status == 400) {
@@ -78,11 +78,14 @@ async function shorten() {
 
 }
 
-function copy() {
+async function copy() {
 
   resURL.select();
   resURL.setSelectionRange(0, 99999);
   navigator.clipboard.writeText(resURL.value);
+  document.getElementById('res_copy').textContent = 'Copied!'
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+  document.getElementById('res_copy').textContent = 'Copy'
 
 }
 

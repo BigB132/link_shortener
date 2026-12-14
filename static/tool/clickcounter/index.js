@@ -49,3 +49,9 @@ async function countViews() {
 outputdiv.style.display = 'none'
 submitbutton.addEventListener('click', countViews)
 urlinput.addEventListener('keydown', (event) => { if (event.key === "Enter") countViews() })
+
+const url = new URL(window.location).searchParams.get('url');
+if (url) {
+    urlinput.value = url;
+    submitbutton.click();
+}

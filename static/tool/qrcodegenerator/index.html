@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <title>Link Shortener</title>
+        <link rel="stylesheet" href="/style.css">
+
+    </head>
+
+    <body>
+
+        <header>
+
+            <a href="/"><span class="title">Link Shortener</span></a>
+
+            <a href="/"><button>Shorten URL</button></a>
+            <a href="/tool/clickcounter"><button>URL Click Counter</button></a>
+            <a href="/tool/qrcodegenerator"><button>QR-Code Generator</button></a>
+
+        </header>
+
+
+        <div class="content">
+            <div id="shortener" class="shortener">
+
+                <h2>QR-Code Generator</h2>
+
+                <div class="inputs">
+                    <input id="url" class="input" type="text" placeholder="e.g. https://google.com">
+                    <button id="generate" class="actionbtn">Generate</button>
+                </div>
+
+                <br>
+
+                <div class="inputs leftalign">
+                    <label>
+                        <input id="advancedsettingsbox" type="checkbox">
+                        Advanced Settings
+                    </label>
+                </div>
+
+                <div id="advancedsettings" class="">
+
+                    <h3>Options</h3>
+
+                    <div class="expiry">
+                        <label>
+                            <input id="shortenqrcode" type="checkbox">
+                            Shorten QR-Code
+                        </label>
+                    </div>
+
+                </div>
+                
+                <br>
+
+                <div id="outputdiv" class="inputs qrcodeinput">
+                    <img id="qrcode" class="qrcode">
+                    <div>
+                        <button class="actionbtn" onclick="copy()">Copy QR-Code</button>
+                        <br>
+                        <br>
+                        <button class="actionbtn" onclick="download()">Download QR-Code</button>
+                    </div>
+                </div>
+
+                <div>
+                    <p id="error" class="error"></p>
+                </div>
+                    
+            </div>
+        </div>
+
+        <script src="index.js"></script>
+
+    </body>
+
+</html>

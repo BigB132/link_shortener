@@ -10,8 +10,4 @@ TODO:
 - [x] Better design
 - [x] Better ux 
 - [x] Better not found page
-- [ ] QR-Code download button
-- [ ] Loading animations?
-- [ ] Custom codes?
-- [ ] recent links (localstorage)?
-- [ ] QR-Code custom design?
+- [x] QR-Code download button

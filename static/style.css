@@ -66,6 +66,10 @@ h1, h2 {
     gap: 8px;
 }
 
+.qrcodeinput {
+    align-items: center;
+}
+
 .leftalign {
     justify-content: left;
 }
